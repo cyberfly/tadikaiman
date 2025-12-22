@@ -367,6 +367,100 @@
         </div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-brand-50 dark:bg-gray-900 relative overflow-hidden" x-data="{
+        activeSlide: 0,
+        slides: [
+            {
+                text: 'Tadika Iman has been a blessing for our family. The balance between Islamic values and academic excellence is exactly what we were looking for.',
+                author: 'Sarah Ahmad',
+                role: 'Mother of Aisyah (5 years old)'
+            },
+            {
+                text: 'The teachers are so nurturing and dedicated. My son loves going to school every day and has learned so much in just a few months.',
+                author: 'Mohd Rizal',
+                role: 'Father of Adam (4 years old)'
+            },
+            {
+                text: 'We are amazed by the progress our daughter has made. Her confidence has grown, and she recites her daily duas with such pride.',
+                author: 'Fatimah Abdullah',
+                role: 'Mother of Zara (6 years old)'
+            }
+        ],
+        next() {
+            this.activeSlide = this.activeSlide === this.slides.length - 1 ? 0 : this.activeSlide + 1;
+        },
+        prev() {
+            this.activeSlide = this.activeSlide === 0 ? this.slides.length - 1 : this.activeSlide - 1;
+        },
+        init() {
+            setInterval(() => { this.next() }, 5000);
+        }
+    }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                 <span class="text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase text-sm">Testimonials</span>
+                <h2 class="mt-2 text-3xl font-display font-bold text-gray-900 dark:text-white sm:text-4xl">What Parents Say</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-8 md:p-12 border border-transparent hover:border-brand-200 dark:hover:border-brand-900 transition-colors duration-300">
+                     <!-- Quote Icon -->
+                    <div class="absolute top-0 right-0 transform translate-x-4 -translate-y-4 md:translate-x-8 md:-translate-y-8 text-brand-100 dark:text-brand-900/30">
+                        <svg class="w-24 h-24 md:w-32 md:h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z"></path></svg>
+                    </div>
+
+                    <div class="relative min-h-[280px] grid grid-cols-1 grid-rows-1">
+                        <template x-for="(slide, index) in slides" :key="index">
+                            <div x-show="activeSlide === index"
+                                 x-transition:enter="transition ease-out duration-500"
+                                 x-transition:enter-start="opacity-0 translate-y-4"
+                                 x-transition:enter-end="opacity-100 translate-y-0"
+                                 x-transition:leave="transition ease-in duration-300 transform absolute inset-0"
+                                 x-transition:leave-start="opacity-100 translate-y-0"
+                                 x-transition:leave-end="opacity-0 -translate-y-4"
+                                 class="col-start-1 row-start-1 w-full flex flex-col md:flex-row items-center gap-8 md:gap-12 z-10">
+                                
+                                <div class="w-24 h-24 md:w-32 md:h-32 shrink-0 rounded-full bg-brand-100 dark:bg-gray-700 flex items-center justify-center text-3xl md:text-4xl text-brand-600 dark:text-brand-400 font-bold border-4 border-white dark:border-gray-700 shadow-lg">
+                                    <span x-text="slide.author.charAt(0)"></span>
+                                </div>
+
+                                <div class="flex-1 text-center md:text-left">
+                                    <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 italic mb-6 leading-relaxed" x-text="'&ldquo;' + slide.text + '&rdquo;'"></p>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-gray-900 dark:text-white" x-text="slide.author"></h4>
+                                        <p class="text-brand-600 dark:text-brand-400 text-sm font-medium" x-text="slide.role"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex justify-center md:justify-end gap-3 mt-8 relative z-20">
+                        <button @click="prev()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <template x-for="(slide, index) in slides" :key="index">
+                                <button @click="activeSlide = index" 
+                                        class="h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                                        :class="activeSlide === index ? 'bg-brand-600 w-8' : 'bg-gray-200 dark:bg-gray-600 w-2 hover:bg-brand-400'"></button>
+                            </template>
+                        </div>
+                        <button @click="next()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Blobs -->
+        <div class="absolute top-1/2 left-0 -ml-20 -mt-20 w-80 h-80 bg-brand-200 rounded-full blur-3xl opacity-30 blob"></div>
+        <div class="absolute bottom-0 right-0 -mr-20 -mb-20 w-80 h-80 bg-secondary-200 rounded-full blur-3xl opacity-30 blob" style="animation-delay: 2s"></div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="py-20 bg-brand-600 relative overflow-hidden">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
