@@ -13,6 +13,7 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -366,6 +367,199 @@
             </div>
         </div>
     </section>
+
+    <!-- Concept Learning Section -->
+    <section id="concept-learning" class="py-24 bg-white dark:bg-gray-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div class="relative z-10">
+                    <span class="text-brand-600 dark:text-brand-400 font-bold tracking-wider uppercase text-sm">Our Method</span>
+                    <h2 class="mt-2 text-4xl font-display font-bold text-gray-900 dark:text-white leading-[1.1] mb-6">
+                        Concept Learning & <span class="text-secondary-600 dark:text-secondary-400">Story Telling</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+                        We believe that the best way to learn is through connection and narrative. By weaving raw concepts into engaging stories, we help children build strong mental models and retain knowledge naturally.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-brand-600 dark:text-brand-400 shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Connect the Dots</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Transforming isolated facts into interconnected knowledge web.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-secondary-100 dark:bg-secondary-900/30 flex items-center justify-center text-secondary-600 dark:text-secondary-400 shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Narrative Flow</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Using storytelling arcs to explain cause, effect, and moral lessons.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animation Container -->
+                <div class="relative h-[500px] w-full bg-slate-50 dark:bg-gray-800 rounded-[2.5rem] border border-gray-200 dark:border-gray-700 overflow-hidden shadow-2xl" id="story-canvas">
+                    <!-- Background Grid -->
+                    <div class="absolute inset-0 opacity-20" 
+                        style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 24px 24px;">
+                    </div>
+                    
+                    <!-- SVG Lines Layer -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 0;">
+                        <line id="line-1" x1="0" y1="0" x2="0" y2="0" stroke="currentColor" stroke-width="3" stroke-dasharray="10 10" class="text-gray-300 dark:text-gray-600" />
+                        <line id="line-2" x1="0" y1="0" x2="0" y2="0" stroke="currentColor" stroke-width="3" stroke-dasharray="10 10" class="text-gray-300 dark:text-gray-600" />
+                    </svg>
+
+                    <!-- Meteor Effect -->
+                    <div id="meteor" class="absolute h-1 w-32 bg-gradient-to-r from-transparent via-white/80 to-white rounded-full z-0 blur-[1px] shadow-[0_0_15px_rgba(255,255,255,0.8)]" 
+                         style="opacity: 0; top: 10%; right: 10%; transform-origin: right center;"></div>
+
+                    <!-- Animated Nodes -->
+                    <div id="node-sun" class="absolute w-20 h-20 bg-white dark:bg-gray-700 rounded-full shadow-lg flex flex-col items-center justify-center border-4 border-yellow-400 z-10" style="opacity: 0">
+                        <span class="text-2xl">☀️</span>
+                        <span class="text-xs font-bold mt-1 text-gray-600 dark:text-gray-300">Sun</span>
+                    </div>
+
+                    <div id="node-water" class="absolute w-20 h-20 bg-white dark:bg-gray-700 rounded-full shadow-lg flex flex-col items-center justify-center border-4 border-blue-400 z-10" style="opacity: 0">
+                         <span class="text-2xl">💧</span>
+                        <span class="text-xs font-bold mt-1 text-gray-600 dark:text-gray-300">Water</span>
+                    </div>
+
+                    <div id="node-seed" class="absolute w-20 h-20 bg-white dark:bg-gray-700 rounded-full shadow-lg flex flex-col items-center justify-center border-4 border-brand-500 z-10" style="opacity: 0">
+                         <span class="text-2xl">🌱</span>
+                        <span class="text-xs font-bold mt-1 text-gray-600 dark:text-gray-300">Life</span>
+                    </div>
+
+                    <!-- Story Text -->
+                    <div id="story-caption" class="absolute bottom-8 left-0 right-0 text-center px-4 transition-all duration-500" style="opacity: 0; transform: translateY(20px)">
+                        <span class="inline-block px-6 py-3 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-md shadow-lg text-lg font-bold text-gray-800 dark:text-white border border-gray-200 dark:border-gray-600">
+                            The sun and water help the seed to grow.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module">
+        import { animate, timeline, stagger } from "https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm"
+
+        function runAnimation() {
+            // Check screen size for responsive positioning
+            const isMobile = window.innerWidth < 768;
+            
+            // Define positions based on device
+            // Mobile: Stack vertically or tighter horizontal
+            // Sun, Water, Seed
+            const positions = isMobile ? {
+                scatter: [
+                    { x: "10%", y: "10%" },
+                    { x: "70%", y: "20%" },
+                    { x: "40%", y: "60%" }
+                ],
+                story: [
+                    { x: "15%", y: "40%" },   // Left
+                    { x: "45%", y: "40%" },   // Center
+                    { x: "75%", y: "40%" }    // Right
+                ]
+            } : {
+                 scatter: [
+                    { x: 50, y: 50 },
+                    { x: 250, y: 300 },
+                    { x: 400, y: 100 }
+                ],
+                story: [
+                    { x: 100, y: 200 },
+                    { x: 280, y: 200 },
+                    { x: 460, y: 200 }
+                ]
+            };
+
+            // Reset items
+            animate("#story-caption", { opacity: 0, y: 20 }, { duration: 0.1 });
+            
+            // Meteor Animation (Ambient Loop)
+            animate("#meteor", 
+                { 
+                    opacity: [0, 1, 0],
+                    x: [-50, -600], // Move left
+                    y: [0, 400],    // Move down
+                    rotate: [215, 215] // Fixed rotation angle for the trail
+                }, 
+                { 
+                    duration: 1.5, 
+                    repeat: Infinity, 
+                    repeatDelay: 4,
+                    ease: "easeIn"
+                }
+            );
+
+            // Timeline
+            const sequence = [
+                // Step 1: Pop in nodes scattered
+                [
+                    "#node-sun", 
+                    { opacity: 1, scale: [0, 1.1, 1], x: positions.scatter[0].x, y: positions.scatter[0].y }, 
+                    { duration: 0.8, at: 0 }
+                ],
+                [
+                    "#node-water", 
+                    { opacity: 1, scale: [0, 1.1, 1], x: positions.scatter[1].x, y: positions.scatter[1].y }, 
+                    { duration: 0.8, at: 0.2 }
+                ],
+                [
+                    "#node-seed", 
+                    { opacity: 1, scale: [0, 1.1, 1], x: positions.scatter[2].x, y: positions.scatter[2].y }, 
+                    { duration: 0.8, at: 0.4 }
+                ],
+                
+                // Step 2: Move to Story Formation (Linear)
+                [
+                    "#node-sun",
+                    { x: positions.story[0].x, y: positions.story[0].y },
+                    { duration: 1, delay: 1 }
+                ],
+                [
+                    "#node-water",
+                    { x: positions.story[1].x, y: positions.story[1].y },
+                    { duration: 1, at: "<" }
+                ],
+                [
+                    "#node-seed",
+                    { x: positions.story[2].x, y: positions.story[2].y },
+                    { duration: 1, at: "<" }
+                ],
+
+                // Step 3: Reveal Caption
+                [
+                    "#story-caption",
+                    { opacity: 1, y: 0 },
+                    { duration: 0.5, delay: 0.2 }
+                ]
+            ];
+
+            timeline(sequence, { repeat: Infinity, repeatDelay: 3 });
+        }
+
+        // Initialize
+         document.addEventListener("DOMContentLoaded", () => {
+             runAnimation();
+             
+             // Optional: debounce resize to restart animation if needed
+             let timeout;
+             window.addEventListener('resize', () => {
+                 clearTimeout(timeout);
+                 timeout = setTimeout(runAnimation, 500);
+             });
+         });
+    </script>
 
     <!-- Testimonials Section -->
     <!-- Testimonials Section -->
